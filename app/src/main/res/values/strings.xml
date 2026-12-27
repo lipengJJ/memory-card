@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">记忆日签</string>
+    <string name="widget_label">记忆日签</string>
+    <string name="widget_description">在桌面显示今天的回忆卡片</string>
+    <style name="Theme.MemoryCalendar" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#242620</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">#F5DCA8</item>
+    </style>
+</resources>

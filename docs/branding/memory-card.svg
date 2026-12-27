@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108">
+<title>Memory Card — a little window into yesterday</title>
+<defs>
+<linearGradient id="background" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="94" y2="108"><stop stop-color="#EDB57E"/><stop offset="1" stop-color="#D88A5E"/></linearGradient>
+<linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="33" y1="27" x2="75" y2="79"><stop stop-color="#FFFEF3"/><stop offset="1" stop-color="#F5E9CE"/></linearGradient>
+<linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="39" y1="33" x2="69" y2="63"><stop stop-color="#354C45"/><stop offset="1" stop-color="#657765"/></linearGradient>
+</defs>
+<g>
+<path d="M0,0H108V108H0Z" fill="url(#background)"/>
+</g>
+<g transform="rotate(-13 52 53)">
+<path d="M36,30H69Q73,30 73,34V73Q73,77 69,77H36Q32,77 32,73V34Q32,30 36,30Z" fill="#AF613D"/>
+<path d="M35,28H68Q72,28 72,32V71Q72,75 68,75H35Q31,75 31,71V32Q31,28 35,28Z" fill="#E8CB98"/>
+<path d="M36,33H67V62H36Z" fill="#D5AE74"/>
+</g>
+<g transform="rotate(8 54 53)">
+<path d="M38,29H72Q76,29 76,33V77Q76,81 72,81H38Q34,81 34,77V33Q34,29 38,29Z" fill="#AF613D"/>
+<path d="M37,27H71Q75,27 75,31V75Q75,79 71,79H37Q33,79 33,75V31Q33,27 37,27Z" fill="url(#paper)"/>
+<path d="M40,33H68Q69,33 69,34V62Q69,63 68,63H40Q39,63 39,62V34Q39,33 40,33Z" fill="url(#sky)"/>
+<path d="M60,38A5,5 0 1,1 60,48A5,5 0 1,1 60,38Z" fill="#F8CE7D"/>
+<path d="M39,55C45,47 48,47 54,54C60,61 64,49 69,50V63H39Z" fill="#8D9A70"/>
+<path d="M39,59C46,57 48,52 53,54C59,56 62,61 69,57V62Q69,63 68,63H40Q39,63 39,62Z" fill="#3F5145"/>
+<path d="M50,70C48,67 44,68 44,71C44,73 47,75 50,77C53,75 56,73 56,71C56,68 52,67 50,70Z" fill="#C76A48"/>
+</g>
+<g>
+<path d="M77,28C77.6,32.4 79.6,34.4 84,35C79.6,35.6 77.6,37.6 77,42C76.4,37.6 74.4,35.6 70,35C74.4,34.4 76.4,32.4 77,28Z" fill="#FFF4D6"/>
+</g>
+</svg>

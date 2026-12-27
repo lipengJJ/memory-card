@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>记忆日签 · 关联照片胶卷交互稿</title>
+  <style>
+    :root { color-scheme: dark; --bg: #20221e; --ink: #fff5e2; --muted: #bdb9ad; --gold: #ecd2a0; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #131511; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Noto Sans SC", sans-serif; }
+    button { font: inherit; cursor: pointer; }
+    .phone { width: min(100%, 480px); min-height: 100dvh; margin: auto; background: var(--bg); box-shadow: 0 10px 60px #0008; overflow: hidden; }
+    .top { height: 60px; display: flex; align-items: center; gap: 18px; padding: 0 18px; }
+    .back { border: 0; background: transparent; color: var(--gold); padding: 8px 0; font-size: 15px; }
+    .date { font-size: 17px; letter-spacing: .06em; font-weight: 600; }
+    .hero { position: relative; height: min(48dvh, 470px); min-height: 320px; width: 100%; overflow: hidden; background: #32362f; border: 0; display: block; padding: 0; }
+    .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block; }
+    .hero::after { content: ""; position: absolute; inset: 58% 0 0; background: linear-gradient(transparent, #10120d9c); pointer-events: none; }
+    .hero span { position: absolute; bottom: 20px; left: 20px; z-index: 1; color: white; font-size: 13px; background: #171a15a9; border: 1px solid #ffffff3a; padding: 8px 11px; border-radius: 40px; }
+    .section { padding: 24px 0 20px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; padding: 0 20px 16px; }
+    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .2em; margin-bottom: 5px; }
+    h1 { font-size: 20px; margin: 0; letter-spacing: .04em; }
+    .count { font-size: 12px; color: var(--muted); }
+    .hint { color: var(--muted); font-size: 12px; margin: 0 20px 16px; }
+    .film-viewport { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x pan-y; }
+    .film-viewport::-webkit-scrollbar { display: none; }
+    .film { display: flex; gap: 8px; width: max-content; padding: 0 max(20px, calc((100vw - 236px)/2)); }
+    @media (min-width: 480px) { .film { padding-inline: 122px; } }
+    .frame { flex: 0 0 236px; width: 236px; height: 250px; scroll-snap-align: center; scroll-snap-stop: always; background: #141511; border-radius: 3px; padding: 15px 9px; border: 1px solid #45443a; position: relative; transform: scale(.91); opacity: .65; transition: transform .24s ease, opacity .24s ease, border-color .24s ease; }
+    .frame.active { transform: scale(1); opacity: 1; border-color: #cdb783; }
+    .frame::before, .frame::after { content: ""; position: absolute; left: 8px; right: 8px; height: 8px; background: repeating-linear-gradient(90deg, #d9cfb0 0 10px, transparent 10px 24px); opacity: .73; }
+    .frame::before { top: 3px; } .frame::after { bottom: 3px; }
+    .frame button { display: block; width: 100%; height: 100%; border: 0; padding: 0; background: #252720; overflow: hidden; }
+    .frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .controls { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 14px 20px 0; }
+    .arrow { width: 38px; height: 38px; border: 1px solid #6b6658; border-radius: 50%; background: #292b25; color: var(--ink); font-size: 22px; line-height: 1; }
+    .arrow:disabled { opacity: .35; }
+    .position { min-width: 78px; text-align: center; color: var(--gold); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .caption { text-align: center; min-height: 22px; margin: 10px 20px 0; color: var(--muted); font-size: 13px; }
+    .footnote { margin: 26px 20px 35px; padding: 16px; border-radius: 14px; background: #2b2e27; color: #c4c2b9; font-size: 12px; line-height: 1.65; }
+    .overlay { position: fixed; inset: 0; z-index: 10; display: none; flex-direction: column; background: #060706; }
+    .overlay.open { display: flex; }
+    .overlay-bar { height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; color: white; font-size: 14px; }
+    .overlay-bar button { color: white; border: 0; background: transparent; padding: 10px; }
+    .overlay img { width: 100%; height: calc(100dvh - 60px); object-fit: contain; }
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <header class="top"><button class="back" type="button" aria-label="返回">‹ 返回</button><span class="date">2026 年 12 月 19 日</span></header>
+    <button class="hero" type="button" id="poster" aria-label="全屏查看 Q 版壁纸"><img src="../final-effects-2026-12-19/A-cover.jpg" alt="故事 Q 版壁纸"><span>轻触查看壁纸 ↗</span></button>
+    <section class="section" aria-label="关联照片">
+      <div class="section-head"><div><div class="eyebrow">PHOTO REEL</div><h1>关联照片</h1></div><span class="count">共 9 张</span></div>
+      <p class="hint">左右滑动浏览 · 轻触照片全屏查看</p>
+      <div class="film-viewport" id="reel" tabindex="0" aria-label="横向滑动关联照片">
+        <div class="film" id="film"></div>
+      </div>
+      <div class="controls"><button class="arrow" id="previous" aria-label="上一张">‹</button><span class="position" id="position">01 / 09</span><button class="arrow" id="next" aria-label="下一张">›</button></div>
+      <p class="caption" id="caption"></p>
+    </section>
+    <div class="footnote">交互稿使用项目现有的示例照片。胶卷可触摸滑动、鼠标拖动或用左右箭头切换。点击照片会全屏预览。</div>
+  </main>
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="照片全屏预览"><div class="overlay-bar"><button id="close" aria-label="关闭全屏">关闭</button><span id="overlayCount"></span></div><img id="fullImage" alt="关联照片全屏预览"></div>
+  <script>
+    const photos = [
+      ['first.jpg', '这一天的开始'], ['bikes.jpg', '街边的自行车'], ['night.jpg', '夜色与灯光'],
+      ['tree.jpg', '树下的片刻'], ['her.jpg', '沿途的人像'], ['walk.jpg', '一起走过'],
+      ['mural.jpg', '街角的墙面'], ['city.jpg', '城市风景'], ['door.jpg', '回程路上']
+    ];
+    const reel = document.querySelector('#reel');
+    const film = document.querySelector('#film');
+    const frames = photos.map(([file, label], index) => {
+      const frame = document.createElement('div'); frame.className = 'frame';
+      const button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-label', `全屏查看第 ${index + 1} 张，${label}`);
+      const img = document.createElement('img'); img.src = `../style-demo-2026-12-19/assets/${file}`; img.alt = label; img.loading = index < 3 ? 'eager' : 'lazy';
+      button.append(img); button.addEventListener('click', () => openPhoto(index)); frame.append(button); film.append(frame); return frame;
+    });
+    let active = 0;
+    function update(index) {
+      active = Math.max(0, Math.min(photos.length - 1, index));
+      frames.forEach((frame, i) => frame.classList.toggle('active', i === active));
+      document.querySelector('#position').textContent = `${String(active + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
+      document.querySelector('#caption').textContent = photos[active][1];
+      document.querySelector('#previous').disabled = active === 0;
+      document.querySelector('#next').disabled = active === photos.length - 1;
+    }
+    function go(index) { frames[Math.max(0, Math.min(photos.length - 1, index))].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); update(index); }
+    document.querySelector('#previous').addEventListener('click', () => go(active - 1));
+    document.querySelector('#next').addEventListener('click', () => go(active + 1));
+    let ticking = false;
+    reel.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { const center = reel.getBoundingClientRect().left + reel.clientWidth / 2; let best = 0, distance = Infinity; frames.forEach((frame, index) => { const box = frame.getBoundingClientRect(); const delta = Math.abs(box.left + box.width / 2 - center); if (delta < distance) { best = index; distance = delta; } }); update(best); ticking = false; }); });
+    reel.addEventListener('keydown', event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); go(active + (event.key === 'ArrowRight' ? 1 : -1)); } });
+    let startX = 0, startScroll = 0, dragging = false, moved = false;
+    reel.addEventListener('pointerdown', event => { if (event.pointerType === 'mouse') { startX = event.clientX; startScroll = reel.scrollLeft; dragging = true; moved = false; reel.setPointerCapture(event.pointerId); } });
+    reel.addEventListener('pointermove', event => { if (dragging) { if (Math.abs(event.clientX - startX) > 5) moved = true; reel.scrollLeft = startScroll - (event.clientX - startX); } });
+    reel.addEventListener('pointerup', () => { dragging = false; });
+    const overlay = document.querySelector('#overlay');
+    function openPhoto(index) { if (moved) { moved = false; return; } document.querySelector('#fullImage').src = `../style-demo-2026-12-19/assets/${photos[index][0]}`; document.querySelector('#overlayCount').textContent = `${index + 1} / ${photos.length}`; overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closePhoto() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+    document.querySelector('#close').addEventListener('click', closePhoto);
+    overlay.addEventListener('click', event => { if (event.target === overlay) closePhoto(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closePhoto(); });
+    document.querySelector('#poster').addEventListener('click', () => { document.querySelector('#fullImage').src = '../final-effects-2026-12-19/A-cover.jpg'; document.querySelector('#overlayCount').textContent = 'Q 版壁纸'; overlay.classList.add('open'); document.body.style.overflow = 'hidden'; });
+    update(0);
+  </script>
+</body>
+</html>

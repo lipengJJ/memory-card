@@ -1,0 +1,7 @@
+# Python 3.11. This environment is independent of the Android build and qtest.py.
+tensorflow==2.16.2
+Pillow>=10,<12
+numpy>=1.26,<2
+opencv-python-headless>=4.9,<4.12
+pillow-heif>=0.20
+onnxruntime==1.19.2

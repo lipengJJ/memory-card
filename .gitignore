@@ -1,0 +1,42 @@
+# Secrets & API Keys (never commit)
+.env
+.env.*
+*.key
+local.properties
+apikey.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+
+# Test photos & generated outputs
+tools/photos/
+tools/output/
+
+# Android / Gradle / IDE
+.gradle/
+.kotlin/
+build/
+*/build/
+.idea/
+*.iml
+.DS_Store
+captures/
+*.apk
+*.aab
+
+# Local story experiments, personal media and generated previews
+.story-work/
+final-effects-2026-12-19/
+memory-2026-12-19/
+style-demo-2026-12-19/
+handoff
+/*.jpg
+/*.jpeg
+/*.png
+*.keystore
+*.jks
+# Local VLM runs may contain personal input photos and generated descriptions
+tools/story_vlm_demo/results-*/
